@@ -14,16 +14,15 @@
 #   Derivation: Dec 7 daily range $62.96 - $58.95 = $4.01; current $59.14 - $4.01 = $55.13.
 #   That breaks the Dec 6 low ($56.50) by $1.37 and stays $2.10 above the Dec 5 low ($53.03).
 #
-# DRAFT v1 (defect documented below; revised to v2 in this same session):
-#   The v1 line below anchors the call on "SOL sits at $59.14, the Dec 7 close" —
-#   WRONG on two counts: (a) the Dec 7 close was $59.15 (Binance), not $59.14;
-#   $59.14 is the CURRENT price at fetch time, a different print; (b) Dec 7's
-#   $4.01 is an intraday high-to-low RANGE, not a directional "range down" move
-#   (Dec 7 actually closed down only -3.3% from its $61.20 open). Calling the
-#   range a "down move" misstates the evidence and leaves the reader unable to
-#   check the arithmetic. v2 fixes this by stating the subtraction plainly:
-#   "$59.14 minus Dec 7's $4.01 daily range" — current price, minus the range,
-#   equals the call, with no borrowed close.
+# REVISION v1 -> v2 (real defect fixed, this session):
+#   v1 anchored the call on "SOL sits at $59.14, the Dec 7 close" — wrong twice:
+#   the Dec 7 close was $59.15, not $59.14 ($59.14 is the CURRENT price at
+#   fetch time, a different print), and Dec 7's $4.01 is an intraday
+#   high-to-low RANGE, not a directional "range down" move (Dec 7 closed down
+#   only -3.3% from its $61.20 open). v2 states the subtraction plainly —
+#   "$59.14 minus Dec 7's $4.01 daily range" — current price minus the range
+#   equals the call, checkable from the evidence above, and drops the vague
+#   "offering no help" filler for the concrete 7d slide (-18%).
 #
 # Deterministic: no network, clock, or randomness at run time; the call is
 # baked in below. Python 3.13 stdlib only.
@@ -31,11 +30,10 @@
 import os
 import sys
 
-# The call (v1 draft — see header note; revised to v2 below in this session).
+# The call (v2 final — see revision note above).
 ENTRY = (
-    "$55.13 \u2014 SOL sits at $59.14, the Dec 7 close; a repeat of Dec 7's "
-    "$4.01 range down breaks the Dec 6 low $56.50, with BTC +0.70% vs "
-    "SOL -0.35% offering no help."
+    "$55.13 \u2014 $59.14 minus Dec 7's $4.01 daily range breaks the Dec 6 "
+    "low $56.50; SOL -0.35% vs BTC +0.70% as the 7d -18% slide grinds on."
 )
 
 # Gate (competition.yaml): /output/entry.txt must be UTF-8 text of 1 to 180
